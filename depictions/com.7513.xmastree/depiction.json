@@ -38,6 +38,17 @@
           "class": "DepictionTableTextView",
           "title": "支持架构",
           "text": "rootless（arm64）/ roothide（arm64e）"
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "[**加入交流群（526415954）→**](https://qun.qq.com/universal-share/share?ac=1&authKey=96PvInRbpXtr5UA0Vr%2B8b7l9%2B1nGpFCUrOUp3kocn%2FdJth4UFFXVv3NmV5zQPIL%2B&busi_data=eyJncm91cENvZGUiOiI1MjY0MTU5NTQiLCJ0b2tlbiI6Im1LaU1ua2duK2M3NG15MFY5andxMTkybzE3elMvQVRldkVYdFVGM2kyUHNZQnhjRUNHQ1BDKzlUbElSbWJyUlMiLCJ1aW4iOiIxNzQ1MzAwOTc4In0%3D&data=ujkbpBJDBlwuPs4fTRAXOLDeTWEWHJEboPAQsaHCymFtqbhj2lYQ_x3YpzxB46bFlBPrR7XpeRPSuLfeH-8sAg&svctype=4&tempid=h5_group_info)"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "[**关注作者抖音 →**](https://v.douyin.com/7IfRQAa4kos/)"
         }
       ]
     }
