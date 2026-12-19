@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XmasTree 圣诞树桌面</title>
+<style>
+:root { color-scheme: light dark; --ink: #1f232b; --dim: #6b7280; --page: #f2f2f7; --card: #ffffff; --accent: #1f9d55; --line: rgba(128,128,128,0.18); }
+@media (prefers-color-scheme: dark) {
+  :root { --ink: #f2f2f7; --dim: #9ca3af; --page: #000000; --card: #1c1c1e; }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 24px 16px 48px; background: var(--page); color: var(--ink);
+  font: 16px/1.55 -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", system-ui, sans-serif;
+}
+main { max-width: 720px; margin: 0 auto; }
+header { display: flex; gap: 14px; align-items: center; margin-bottom: 8px; }
+header img { width: 76px; height: 76px; border-radius: 18px; flex: none; box-shadow: 0 6px 18px rgba(0,0,0,0.22); }
+header h1 { margin: 0; font-size: 22px; line-height: 1.25; }
+header p { margin: 3px 0 0; color: var(--dim); font-size: 14px; }
+.badge { display: inline-block; margin-top: 6px; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; color: var(--accent); background: color-mix(in srgb, var(--accent) 15%, transparent); }
+section { background: var(--card); border-radius: 16px; padding: 6px 16px; margin-bottom: 14px; }
+h2 { font-size: 14px; letter-spacing: 0.06em; color: var(--dim); margin: 20px 0 6px; font-weight: 600; }
+ul { margin: 8px 0; padding-left: 20px; }
+li { margin: 5px 0; }
+dl { margin: 0; }
+.row { display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+.row:last-child { border-bottom: 0; }
+.row dt { color: var(--dim); }
+.row dd { margin: 0; text-align: right; }
+.tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0; }
+.tag { background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); border-radius: 8px; padding: 4px 9px; font-size: 13px; }
+h3 { font-size: 15px; margin: 14px 0 4px; }
+h3 span { font-weight: 400; color: var(--dim); font-size: 13px; margin-left: 6px; }
+p.note { margin: 6px 0 10px; color: var(--dim); font-size: 14px; }
+footer { text-align: center; color: var(--dim); font-size: 13px; margin-top: 22px; }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <img src="icon.png" alt="">
+  <div>
+    <h1>XmasTree 圣诞树桌面</h1>
+    <p>把桌面图标挂到圣诞树上，摇晃手机触发动画</p>
+    <span class="badge">v1.0</span>
+  </div>
+</header>
+
+<h2>功能</h2>
+<section>
+  <div class="tags">
+    <span class="tag">3D 粒子圣诞树</span><span class="tag">摇晃触发</span>
+    <span class="tag">粒子文案</span><span class="tag">陀螺仪跟随</span>
+    <span class="tag">悬浮设置按钮</span>
+  </div>
+</section>
+
+<h2>说明</h2>
+<section>
+  <ul>
+    <li>桌面图标聚拢成 3D 粒子圣诞树，带针叶粒子、螺旋彩灯、树顶五角星与飘雪</li>
+    <li>摇晃手机触发变形动画：灵敏度、判定窗口、单次摆动强度可调</li>
+    <li>桌面悬浮设置按钮，随时打开参数面板</li>
+    <li>自定义粒子文案：内容、大小、密度、边缘柔化、闪烁强度</li>
+    <li>树形与旋转：树高度、树底半径、层数、层间错位、旋转速度、透视焦距</li>
+    <li>倾斜跟随：陀螺仪灵敏度、倾斜跟随角度可单独调节</li>
+    <li>粒子树桩、变形时长、错峰延迟、背景压暗、发光强度、雪花数量均可调</li>
+  </ul>
+</section>
+
+<h2>信息</h2>
+<section>
+  <dl>
+    <div class="row"><dt>版本</dt><dd>1.0</dd></div>
+    <div class="row"><dt>作者</dt><dd>7513</dd></div>
+    <div class="row"><dt>标识</dt><dd>com.7513.xmastree</dd></div>
+    <div class="row"><dt>支持架构</dt><dd>rootless（arm64）/ roothide（arm64e）</dd></div>
+    <div class="row"><dt>交流群</dt><dd>2169080415</dd></div>
+  </dl>
+</section>
+
+<h2>更新日志</h2>
+<section>
+  <h3>1.0<span>最新</span></h3>
+  <p class="note">首个版本：圣诞树桌面，摇晃手机触发图标变形动画，支持悬浮设置按钮与完整参数面板。</p>
+</section>
+
+<footer>lubenjian88/7513</footer>
+</main>
+</body>
+</html>
