@@ -3,8 +3,8 @@
   "tintColor": "#1F9D55",
   "header": {
     "class": "DepictionHeaderView",
-    "title": "XmasTree 圣诞树桌面",
-    "subtitle": "把桌面图标挂到圣诞树上 · 摇晃手机触发动画",
+    "title": "XmasTree",
+    "subtitle": "圣诞树桌面",
     "icon": "icon.png"
   },
   "tabs": [
@@ -14,11 +14,7 @@
       "views": [
         {
           "class": "DepictionMarkdownView",
-          "markdown": "### 圣诞树桌面\n把桌面图标聚拢到一棵 3D 粒子圣诞树上：针叶粒子、螺旋彩灯、树顶五角星与飘雪，摇晃手机即可触发图标飞上树的变形动画。"
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "### 功能\n- 桌面图标飞上 3D 粒子圣诞树，带彩灯、树顶星与飘雪\n- 摇晃手机触发变形动画，灵敏度、判定窗口、单次摆动强度可调\n- 桌面悬浮设置按钮，随时打开参数面板\n- 自定义粒子文案：内容、大小、密度、边缘柔化、闪烁强度\n- 树形与旋转：树高度、树底半径、层数、层间错位、旋转速度、透视焦距\n- 倾斜跟随：陀螺仪灵敏度，倾斜跟随角度可单独调节\n- 粒子树桩、变形时长、错峰延迟、背景压暗、发光强度、雪花数量均可调"
+          "markdown": "圣诞树桌面，把图标挂到圣诞树上，摇晃手机触发动画。桌面悬浮图标可打开参数面板。"
         },
         {
           "class": "DepictionSeparatorView"
@@ -42,21 +38,6 @@
           "class": "DepictionTableTextView",
           "title": "支持架构",
           "text": "rootless（arm64）/ roothide（arm64e）"
-        },
-        {
-          "class": "DepictionTableTextView",
-          "title": "交流群",
-          "text": "2169080415"
-        }
-      ]
-    },
-    {
-      "class": "DepictionStackView",
-      "tabname": "更新日志",
-      "views": [
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "#### 1.0\n- 首个版本：圣诞树桌面，摇晃手机触发图标变形动画，支持悬浮设置按钮与完整参数面板"
         }
       ]
     }
