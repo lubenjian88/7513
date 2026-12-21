@@ -40,6 +40,21 @@
           "text": "rootless（arm64）/ roothide（arm64e）"
         },
         {
+          "class": "DepictionTableTextView",
+          "title": "发布时间",
+          "text": "—"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "更新时间",
+          "text": "—"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "下载次数",
+          "text": "—"
+        },
+        {
           "class": "DepictionSeparatorView"
         },
         {

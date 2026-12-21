@@ -31,6 +31,9 @@ h2 { font-size: 14px; letter-spacing: 0.06em; color: var(--dim); margin: 20px 0 
 a.link { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 13px 0; color: var(--accent); text-decoration: none; font-weight: 600; border-bottom: 1px solid var(--line); }
 a.link:last-child { border-bottom: 0; }
 a.link .to { color: var(--dim); font-weight: 400; font-size: 14px; }
+.downloads { display: flex; flex-direction: column; gap: 10px; }
+a.btn { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent); text-decoration: none; font-weight: 600; }
+a.btn .arch { color: var(--dim); font-weight: 400; font-size: 13px; }
 footer { text-align: center; color: var(--dim); font-size: 13px; margin-top: 22px; }
 </style>
 </head>
@@ -49,12 +52,27 @@ footer { text-align: center; color: var(--dim); font-size: 13px; margin-top: 22p
   <p>圣诞树桌面，把图标挂到圣诞树上，摇晃手机触发动画。桌面悬浮图标可打开参数面板。</p>
 </section>
 
+<h2>下载</h2>
+<section class="downloads">
+  <a class="btn download" href="../../debs/XmasTree_1.0_iphoneos-arm64.deb">
+    <span>rootless 版</span>
+    <span class="arch">iphoneos-arm64</span>
+  </a>
+  <a class="btn download" href="../../debs/XmasTree_1.0_iphoneos-arm64e-roothide.deb">
+    <span>roothide 版</span>
+    <span class="arch">iphoneos-arm64e</span>
+  </a>
+</section>
+
 <section>
   <dl>
     <div class="row"><dt>版本</dt><dd>1.0</dd></div>
     <div class="row"><dt>作者</dt><dd>7513</dd></div>
     <div class="row"><dt>标识</dt><dd>com.7513.xmastree</dd></div>
     <div class="row"><dt>支持架构</dt><dd>rootless（arm64）/ roothide（arm64e）</dd></div>
+    <div class="row"><dt>发布时间</dt><dd>—</dd></div>
+    <div class="row"><dt>更新时间</dt><dd>—</dd></div>
+    <div class="row"><dt>下载次数</dt><dd id="download-count">—</dd></div>
   </dl>
 </section>
 

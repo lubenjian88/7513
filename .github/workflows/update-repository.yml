@@ -14,6 +14,10 @@ on:
       - "index.html"
       - "sileo-featured.json"
   workflow_dispatch:
+  schedule:
+    # Daily rebuild so the 下载次数 stamped into native depictions follows the
+    # counter even when nothing was pushed. 16:00 UTC = 00:00 China time.
+    - cron: "0 16 * * *"
 
 permissions:
   contents: read
@@ -35,6 +39,10 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          # Full history: stamp-depictions.py reads the commit dates of each
+          # .deb for 发布时间 / 更新时间.
+          fetch-depth: 0
 
       - name: Install repository tools
         run: |
@@ -65,6 +73,12 @@ jobs:
           RELEASE_SIGNING_KEY: ${{ env.GPG_KEY_ID }}
           RELEASE_SIGNING_PASSPHRASE: ${{ env.GPG_PASSPHRASE }}
         run: ./scripts/update-repository.sh
+
+      # Stamps 发布时间 / 更新时间 (from git history) and 下载次数 (Abacus
+      # counter) into every built depiction. Falls back to "—" if either is
+      # unavailable, so it never blocks a deploy.
+      - name: Stamp depiction metadata
+        run: python3 scripts/stamp-depictions.py _site
 
       - name: Upload GitHub Pages artifact
         uses: actions/upload-pages-artifact@v3

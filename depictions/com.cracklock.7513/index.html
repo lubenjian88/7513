@@ -39,6 +39,9 @@ h3 span { font-weight: 400; color: var(--dim); font-size: 13px; margin-left: 6px
 p.note { margin: 6px 0 10px; color: var(--dim); font-size: 14px; }
 a.link { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 13px 0; color: var(--accent); text-decoration: none; font-weight: 600; }
 a.link .to { color: var(--dim); font-weight: 400; font-size: 14px; }
+.downloads { display: flex; flex-direction: column; gap: 10px; }
+a.btn { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent); text-decoration: none; font-weight: 600; }
+a.btn .arch { color: var(--dim); font-weight: 400; font-size: 13px; }
 footer { text-align: center; color: var(--dim); font-size: 13px; margin-top: 22px; }
 </style>
 </head>
@@ -85,6 +88,18 @@ footer { text-align: center; color: var(--dim); font-size: 13px; margin-top: 22p
   </ul>
 </section>
 
+<h2>下载</h2>
+<section class="downloads">
+  <a class="btn download" href="../../debs/%E7%86%84%E5%B1%8F%E5%B9%BB%E6%9C%AF_1.0.5_iphoneos-arm64-rootless.deb">
+    <span>rootless 版</span>
+    <span class="arch">iphoneos-arm64</span>
+  </a>
+  <a class="btn download" href="../../debs/%E7%86%84%E5%B1%8F%E5%B9%BB%E6%9C%AF_1.0.5_iphoneos-arm64e-roothide.deb">
+    <span>roothide 版</span>
+    <span class="arch">iphoneos-arm64e</span>
+  </a>
+</section>
+
 <h2>关注</h2>
 <section>
   <a class="link" href="https://v.douyin.com/7IfRQAa4kos/" rel="noopener">
@@ -100,6 +115,9 @@ footer { text-align: center; color: var(--dim); font-size: 13px; margin-top: 22p
     <div class="row"><dt>作者</dt><dd>7513</dd></div>
     <div class="row"><dt>标识</dt><dd>com.cracklock.7513</dd></div>
     <div class="row"><dt>支持系统</dt><dd>iOS 15 – 17.3.1（roothide / rootless）</dd></div>
+    <div class="row"><dt>发布时间</dt><dd>—</dd></div>
+    <div class="row"><dt>更新时间</dt><dd>—</dd></div>
+    <div class="row"><dt>下载次数</dt><dd id="download-count">—</dd></div>
   </dl>
 </section>
 
