@@ -50,11 +50,6 @@
           "text": "—"
         },
         {
-          "class": "DepictionTableTextView",
-          "title": "下载次数",
-          "text": "—"
-        },
-        {
           "class": "DepictionSeparatorView"
         },
         {

@@ -64,11 +64,6 @@
           "text": "—"
         },
         {
-          "class": "DepictionTableTextView",
-          "title": "下载次数",
-          "text": "—"
-        },
-        {
           "class": "DepictionMarkdownView",
           "markdown": "[**关注作者抖音 →**](https://v.douyin.com/7IfRQAa4kos/)"
         }

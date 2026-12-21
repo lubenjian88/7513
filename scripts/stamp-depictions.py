@@ -1,23 +1,18 @@
 #!/usr/bin/env python3
-"""Stamp every built depiction with 发布时间 / 更新时间 / 下载次数.
+"""Stamp every built depiction with 发布时间 / 更新时间.
 
 Runs on the built site, after update-repository.sh and before the Pages upload:
 
     python3 scripts/stamp-depictions.py _site
 
-Where the values come from:
+The dates come from git: the author dates of the commits that first added the
+package's .deb files in debs/. 发布时间 is the earliest such commit, 更新时间
+the latest. Needs the full history (fetch-depth: 0 in CI); a shallow clone or
+uncommitted file falls back to the file's mtime.
 
-- 发布时间 / 更新时间: author dates of the commits that first added the
-  package's .deb files in debs/. 发布时间 is the earliest such commit,
-  更新时间 the latest. Needs the full history (fetch-depth: 0 in CI).
-- 下载次数: a counter on the public Abacus API (free, no account). The web
-  depiction bumps it when one of its "下载" buttons is clicked and shows the
-  live value; the native depiction shows the value as of the last build.
-  The daily scheduled workflow refreshes it even when nothing was pushed.
-
-Either source may be unreachable; the affected rows then fall back to "—"
-rather than failing the deploy. The source files under depictions/ keep
-placeholders and are never rewritten by this script.
+If git history is unavailable the rows fall back to "—" rather than failing
+the deploy. The source files under depictions/ keep placeholders and are never
+rewritten by this script.
 """
 import datetime
 import html as html_lib
@@ -28,8 +23,6 @@ import re
 import shutil
 import subprocess
 import sys
-import urllib.error
-import urllib.request
 from glob import glob
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -37,15 +30,12 @@ DEBS_DIR = os.path.join(ROOT, "debs")
 DEPICTIONS_DIR = os.path.join(ROOT, "depictions")
 SCRIPTS_DIR = os.path.join(ROOT, "scripts")
 
-COUNTER_BASE = os.environ.get("DOWNLOAD_COUNTER_BASE", "https://abacus.jasoncameron.dev").rstrip("/")
-COUNTER_NAMESPACE = os.environ.get("DOWNLOAD_COUNTER_NAMESPACE", "lubenjian88.github.io")
 CST = datetime.timezone(datetime.timedelta(hours=8))
 
-TITLES = ("发布时间", "更新时间", "下载次数")
+TITLES = ("发布时间", "更新时间")
 PLACEHOLDER = "—"
 
 ROW_RE = re.compile(r'<div class="row"><dt>([^<]+)</dt><dd([^>]*)>(.*?)</dd></div>')
-SCRIPT_BLOCK_RE = re.compile(r"\n?<!-- stamp:script -->.*?<!-- /stamp:script -->\n?", re.S)
 
 
 def load_validate():
@@ -107,19 +97,6 @@ def package_dates(debs):
     return fmt(min(stamps)), fmt(max(stamps))
 
 
-def fetch_downloads(package):
-    url = f"{COUNTER_BASE}/get/{COUNTER_NAMESPACE}/{package}"
-    request = urllib.request.Request(url, headers={"User-Agent": "lubenjian88-7513-build"})
-    try:
-        with urllib.request.urlopen(request, timeout=10) as response:
-            payload = json.load(response)
-        return int(payload["value"])
-    except urllib.error.HTTPError as exc:
-        return 0 if exc.code == 404 else None
-    except Exception:  # noqa: BLE001 - network failure must not fail the deploy
-        return None
-
-
 def stamp_native(source, target, values):
     with open(source, encoding="utf-8") as handle:
         data = json.load(handle)
@@ -157,45 +134,15 @@ def stamp_native(source, target, values):
         handle.write("\n")
 
 
-def build_script(package):
-    return f'''<!-- stamp:script -->
-<script>
-(function () {{
-  var counter = "{COUNTER_BASE}";
-  var namespace = "{COUNTER_NAMESPACE}";
-  var key = "{package}";
-  var countEl = document.getElementById("download-count");
-  function render(value) {{
-    if (countEl && typeof value === "number") countEl.textContent = value.toLocaleString("en-US");
-  }}
-  fetch(counter + "/get/" + namespace + "/" + key)
-    .then(function (response) {{ return response.ok ? response.json() : null; }})
-    .then(function (data) {{ if (data) render(data.value); }})
-    .catch(function () {{}});
-  document.addEventListener("click", function (event) {{
-    var link = event.target && event.target.closest ? event.target.closest("a.download") : null;
-    if (!link) return;
-    fetch(counter + "/hit/" + namespace + "/" + key, {{ keepalive: true, mode: "no-cors" }}).catch(function () {{}});
-    var current = countEl ? parseInt(countEl.textContent.replace(/[^0-9]/g, ""), 10) : NaN;
-    if (!isNaN(current)) render(current + 1);
-  }});
-}})();
-</script>
-<!-- /stamp:script -->'''
-
-
-def stamp_web(source, target, package, values):
+def stamp_web(source, target, values):
     with open(source, encoding="utf-8") as handle:
         page = handle.read()
-    page = SCRIPT_BLOCK_RE.sub("", page)
 
     def replace_row(match):
         title = match.group(1)
         if title not in values:
             return match.group(0)
         attrs = match.group(2)
-        if title == "下载次数" and "id=" not in attrs:
-            attrs += ' id="download-count"'
         return f'<div class="row"><dt>{title}</dt><dd{attrs}>{html_lib.escape(values[title])}</dd></div>'
 
     matches = list(ROW_RE.finditer(page))
@@ -205,17 +152,12 @@ def stamp_web(source, target, package, values):
     page = ROW_RE.sub(replace_row, page)
     if missing:
         last = list(ROW_RE.finditer(page))[-1]
-        block = ""
-        for title in missing:
-            attrs = ' id="download-count"' if title == "下载次数" else ""
-            block += f'\n    <div class="row"><dt>{title}</dt><dd{attrs}>{html_lib.escape(values[title])}</dd></div>'
+        block = "".join(
+            f'\n    <div class="row"><dt>{title}</dt><dd>{html_lib.escape(values[title])}</dd></div>'
+            for title in missing
+        )
         page = page[:last.end()] + block + page[last.end():]
 
-    script = build_script(package)
-    if "</body>" in page:
-        page = page.replace("</body>", script + "\n</body>", 1)
-    else:
-        page += "\n" + script + "\n"
     with open(target, "w", encoding="utf-8", newline="\n") as handle:
         handle.write(page)
 
@@ -233,11 +175,9 @@ def main(argv):
     for package in names:
         debs = packages.get(package, [])
         published, updated = package_dates(debs) if debs else (None, None)
-        downloads = fetch_downloads(package) if debs else None
         values = {
             "发布时间": published or PLACEHOLDER,
             "更新时间": updated or PLACEHOLDER,
-            "下载次数": f"{downloads:,}" if downloads is not None else PLACEHOLDER,
         }
 
         source_dir = os.path.join(DEPICTIONS_DIR, package)
@@ -254,9 +194,9 @@ def main(argv):
             stamp_native(native, os.path.join(target_dir, "depiction.json"), values)
         web = os.path.join(source_dir, "index.html")
         if os.path.isfile(web):
-            stamp_web(web, os.path.join(target_dir, "index.html"), package, values)
+            stamp_web(web, os.path.join(target_dir, "index.html"), values)
 
-        print(f"{package}: 发布时间 {values['发布时间']} · 更新时间 {values['更新时间']} · 下载次数 {values['下载次数']}")
+        print(f"{package}: 发布时间 {values['发布时间']} · 更新时间 {values['更新时间']}")
     return 0
 
 

@@ -16,6 +16,6 @@ Both files also show the version, and it has to be the newest version in
 depiction moves with it.
 
 Each `index.html` keeps the two 下载 buttons (`class="download"`) and both files
-keep the 发布时间 / 更新时间 / 下载次数 rows with `—` placeholders. The build
-replaces the placeholders in `_site/` via `scripts/stamp-depictions.py`; see
+keep the 发布时间 / 更新时间 rows with `—` placeholders. The build replaces the
+placeholders in `_site/` via `scripts/stamp-depictions.py`; see
 `scripts/README.md` for where those values come from.
